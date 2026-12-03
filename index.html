@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MGSOFT — Приватный игровой софт, Спуферы и DMA | Оплата в ₽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            monoGlow: '0 8px 28px rgba(255, 255, 255, 0.16)',
+            monoSm: '0 4px 16px rgba(255, 255, 255, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .mono-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Custom Monochrome Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffffff;
+    }
+
+    /* ================= BUTTONS & MICRO-INTERACTIONS ================= */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background-color: #ffffff;
+      color: #000000;
+      transition: transform 0.28s var(--ease-smooth),
+                  box-shadow 0.28s var(--ease-smooth),
+                  background-color 0.22s var(--ease-smooth),
+                  opacity 0.22s var(--ease-smooth);
+      will-change: transform;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.06) 45%,
+        rgba(255, 255, 255, 0.7) 50%,
+        rgba(0, 0, 0, 0.04) 55%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      transition: left 0.55s var(--ease-smooth);
+      pointer-events: none;
+    }
+    .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.18);
+      background-color: #f4f4f5;
+    }
+    .btn-primary:hover:not(:disabled):not([aria-disabled="true"])::after {
+      left: 150%;
+    }
+    .btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
+      transform: scale(0.97) translateY(0);
+      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary {
+      transition: transform 0.26s var(--ease-smooth),
+                  border-color 0.26s var(--ease-smooth),
+                  background-color 0.26s var(--ease-smooth),
+                  color 0.26s var(--ease-smooth),
+                  box-shadow 0.26s var(--ease-smooth);
+      will-change: transform;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      border-color: rgba(255, 255, 255, 0.6);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.97) translateY(0);
+    }
+
+    .filter-pill {
+      transition: transform 0.24s var(--ease-smooth),
+                  background-color 0.24s var(--ease-smooth),
+                  border-color 0.24s var(--ease-smooth),
+                  color 0.24s var(--ease-smooth),
+                  box-shadow 0.24s var(--ease-smooth);
+    }
+    .filter-pill:hover {
+      transform: translateY(-1.5px);
+    }
+    .filter-pill:active {
+      transform: scale(0.97);
+    }
+
+    .tab-pill {
+      transition: transform 0.28s var(--ease-smooth),
+                  background-color 0.28s var(--ease-smooth),
+                  color 0.28s var(--ease-smooth),
+                  box-shadow 0.28s var(--ease-smooth);
+    }
+    .tab-pill:hover {
+      transform: translateY(-1px);
+    }
+    .tab-pill:active {
+      transform: scale(0.97);
+    }
+
+    .interactive-card {
+      transition: transform 0.32s var(--ease-smooth),
+                  border-color 0.32s var(--ease-smooth),
+                  box-shadow 0.32s var(--ease-smooth),
+                  background-color 0.32s var(--ease-smooth);
+    }
+    .interactive-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 14px 32px -12px rgba(255, 255, 255, 0.14);
+    }
+    .interactive-card .card-art {
+      transition: transform 0.45s var(--ease-smooth), filter 0.45s var(--ease-smooth);
+    }
+    .interactive-card:hover .card-art {
+      transform: scale(1.04);
+      filter: brightness(1.15);
+    }
+
+    /* Monochrome Pulse Indicator */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.85); opacity: 0.22; }
+    }
+    .pulse-ring {
+      animation: pulseDot 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Smooth View Entrance */
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: viewFadeIn 0.32s var(--ease-smooth) forwards;
+    }
+
+    /* Modal & Drawer Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease-smooth);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: scale(0.96) translateY(12px);
+      transition: opacity 0.28s var(--ease-smooth), transform 0.28s var(--ease-smooth);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.32s var(--ease-smooth);
+    }
+    .modal-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* FAQ Accordion Smooth Collapse */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s var(--ease-smooth);
+    }
+    .faq-content.is-open {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    /* Badge Pop Animation */
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop {
+      animation: badgePop 0.32s var(--ease-smooth);
+    }
+
+    /* Toast Transitions */
+    .toast-box {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease-smooth), transform 0.26s var(--ease-smooth);
+    }
+    .toast-box.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased selection:bg-white selection:text-black overflow-x-hidden">
+
+  <!-- ================= TOP MONOCHROME PROMO BAR ================= -->
+  <div class="bg-white text-black text-xs sm:text-sm py-2 px-4 text-center relative z-40 border-b border-black/15">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="font-semibold tracking-tight">Скидка 10% на первый заказ по промокоду</span>
+      <button type="button" onclick="copyText('MGSOFT10', 'Промокод MGSOFT10 скопирован!')"
+        class="btn-secondary inline-flex items-center gap-1.5 bg-black hover:bg-neutral-800 text-white font-bold px-2.5 py-0.5 rounded-lg cursor-pointer border border-black">
+        <span>MGSOFT10</span>
+        <svg class="w-3.5 h-3.5 text-neutral-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+      </button>
+      <span class="text-neutral-700 hidden md:inline font-medium">— Оплата в ₽ через Telegram и поддержка 24/7</span>
+    </div>
+  </div>
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="sticky top-0 z-30 bg-black/90 backdrop-blur-xl border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 group shrink-0 cursor-pointer text-left">
+        <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-black text-sm tracking-tighter transition-transform duration-300 group-hover:scale-105">
+          MG
+        </div>
+        <div class="leading-none flex items-center font-display">
+          <span class="font-bold text-xl tracking-tight text-white">MG</span>
+          <span class="font-bold text-xl tracking-tight text-neutral-400">SOFT</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation & Section Switcher -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-neutral-400">
+        <button type="button" onclick="openHomeTab('games')" id="nav-home" class="hover:text-white transition cursor-pointer">GAMES</button>
+        <button type="button" onclick="openHomeTab('spoofers')" id="nav-spoofers" class="hover:text-white transition cursor-pointer">SPOOFERS</button>
+        <button type="button" onclick="openHomeTab('dma')" id="nav-dma" class="hover:text-white transition cursor-pointer">DMA</button>
+        <span class="text-white/15">|</span>
+        <button type="button" onclick="navigate('catalog')" id="nav-catalog" class="hover:text-white transition cursor-pointer">Все игры (43)</button>
+        <button type="button" onclick="scrollToHomeSection('faq')" class="hover:text-white transition cursor-pointer">FAQ</button>
+      </nav>
+
+      <!-- Live Search + Cart + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 flex-1 justify-end max-w-md relative">
+        <div id="searchContainer" class="relative flex-1 sm:max-w-[250px]">
+          <input id="headerSearch" type="text" autocomplete="off" placeholder="Поиск игр, спуферов, DMA..."
+            oninput="handleGlobalSearch(this.value)"
+            onfocus="handleSearchFocus()"
+            class="w-full bg-[#141414] border border-white/15 focus:border-white rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-neutral-500 outline-none transition" />
+          <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <button type="button" id="clearSearchBtn" onclick="clearGlobalSearch()" aria-label="Очистить поиск"
+            class="hidden absolute right-2.5 top-1.5 text-neutral-400 hover:text-white text-lg leading-none cursor-pointer">×</button>
+          <!-- Instant Search Dropdown -->
+          <div id="searchDropdown" class="hidden absolute left-0 right-0 top-12 bg-[#141414] border border-white/25 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[400px] overflow-y-auto"></div>
+        </div>
+
+        <button type="button" onclick="openCart()"
+          class="btn-primary relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold cursor-pointer shrink-0">
+          <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Корзина</span>
+          <span id="cartCountBadge" class="bg-black text-white text-xs font-bold px-1.5 py-0.5 rounded-md min-w-[20px] text-center">0</span>
+        </button>
+
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Меню"
+          class="lg:hidden btn-secondary w-9 h-9 rounded-xl bg-[#141414] border border-white/15 flex items-center justify-center text-white cursor-pointer shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-[#0C0C0C] px-4 py-3 space-y-1.5">
+      <button type="button" onclick="openHomeTab('games'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">GAMES (Популярные игры)</button>
+      <button type="button" onclick="openHomeTab('spoofers'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">SPOOFERS (Спуферы)</button>
+      <button type="button" onclick="openHomeTab('dma'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">DMA (Оборудование и прошивки)</button>
+      <button type="button" onclick="navigate('catalog'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">Все игры (43)</button>
+      <button type="button" onclick="scrollToHomeSection('faq'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-white/10 transition cursor-pointer">FAQ</button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN SPA VIEWPORT ================= -->
+  <main id="appView" class="min-h-[75vh]"></main>
+
+  <!-- ================= FOOTER & SUPPORT ================= -->
+  <footer id="footerSupport" class="border-t border-white/15 bg-[#0C0C0C] pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+        <div>
+          <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 mb-3 cursor-pointer">
+            <div class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center font-black text-xs">MG</div>
+            <span class="font-display font-bold text-lg text-white">MG<span class="text-neutral-400">SOFT</span></span>
+          </button>
+          <p class="text-sm text-neutral-400 leading-relaxed">
+            Магазин приватного игрового софта, HWID-спуферов и DMA-оборудования MGSOFT. 43 игры, 107 продуктов и удобная оплата в рублях через Telegram.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Оплата в рублях (₽)</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/25 text-xs font-bold text-white">СБП (0%)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/15 text-xs font-semibold text-neutral-300">Карта РФ</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/15 text-xs font-semibold text-neutral-300">МИР</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/15 text-xs font-semibold text-neutral-300">ЮMoney</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Оплата и поддержка 24/7</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <a href="https://t.me/mgsoft_support" target="_blank" rel="noopener noreferrer"
+              class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+              <span>Telegram @mgsoft_support</span>
+            </a>
+            <button type="button" onclick="copyText('@mgsoft_support', 'Юзернейм @mgsoft_support скопирован!')"
+              class="btn-secondary px-3.5 py-2 rounded-xl bg-[#141414] text-white border border-white/20 text-xs sm:text-sm font-semibold cursor-pointer">
+              Копировать TG
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>© 2026 MGSOFT. Все права защищены.</p>
+        <p>43 игры • 107 продуктов • 8 спуферов • 5 DMA • Администратор @mgsoft_support</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= PRODUCT DETAIL MODAL ================= -->
+  <div id="productModal" onclick="if(event.target===this) closeProductModal()"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="modal-panel bg-[#141414] border border-white/20 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button type="button" onclick="closeProductModal()" aria-label="Закрыть"
+        class="btn-secondary absolute top-4 right-4 w-9 h-9 rounded-xl bg-black/85 text-white border border-white/20 flex items-center justify-center cursor-pointer z-20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="productModalContent" class="p-6 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div id="cartOverlay" onclick="if(event.target===this) closeCart()"
+    class="modal-backdrop fixed inset-0 z-50 flex bg-black/85 backdrop-blur-sm justify-end">
+    <div class="drawer-panel bg-[#141414] border-l border-white/15 w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-white/15 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          Корзина MGSOFT
+          <span id="drawerCount" class="text-xs bg-white text-black font-bold px-2 py-0.5 rounded-md">0</span>
+        </h3>
+        <button type="button" onclick="closeCart()" aria-label="Закрыть корзину"
+          class="btn-secondary w-8 h-8 rounded-lg bg-white/10 text-white border border-white/15 flex items-center justify-center cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cartBody" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ================= TELEGRAM PAYMENT MODAL (OPENS AFTER CLICKING "ОПЛАТИТЬ") ================= -->
+  <div id="telegramPayModal" onclick="if(event.target===this) closeTelegramPayModal()"
+    class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div class="modal-panel bg-[#0C0C0C] border border-white/25 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-monoGlow relative">
+      <button type="button" onclick="closeTelegramPayModal()" aria-label="Закрыть окно оплаты"
+        class="btn-secondary absolute top-4 right-4 w-9 h-9 rounded-xl bg-[#141414] text-white border border-white/20 flex items-center justify-center cursor-pointer z-20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="telegramPayModalContent" class="p-6 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- ================= LIVE PURCHASE TOAST (BOTTOM-LEFT) ================= -->
+  <div id="purchaseToast" class="toast-box fixed bottom-4 left-4 z-40 max-w-xs sm:max-w-sm">
+    <div class="bg-[#141414]/95 backdrop-blur-md border border-white/25 rounded-2xl p-3.5 shadow-monoGlow flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div class="text-xs leading-relaxed pr-2">
+        <p id="purchaseToastText" class="text-neutral-200 font-medium"></p>
+        <p id="purchaseToastTime" class="text-neutral-500 mt-0.5"></p>
+      </div>
+      <button type="button" onclick="dismissPurchaseToast()" aria-label="Скрыть" class="text-neutral-500 hover:text-white transition cursor-pointer shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= SYSTEM TOAST (TOP-RIGHT) ================= -->
+  <div id="systemToast" class="toast-box fixed top-20 right-4 z-[70]">
+    <div class="bg-white text-black text-sm font-bold px-4 py-2.5 rounded-xl shadow-monoGlow flex items-center gap-2 border border-black/15">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      <span id="systemToastText"></span>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. COMPLETE DATASETS (43 GAMES, 107 PRODUCTS, 8 SPOOFERS, 5 DMA) =================
+    // Pricing formula: Math.round(usd * 90 * 1.5) === Math.round(usd * 135)
+    const RAW_GAMES = [
+      { id: 'fortnite', name: 'Fortnite', count: 4, usd: 3.99, featured: true, badge: 'Лидер продаж', genre: 'Выживание и BR', anticheat: 'EAC & BattlEye', client: 'Epic Games', motif: 'crown' },
+      { id: 'rob-run', name: 'ROB RUN', count: 2, usd: 2.99, featured: true, genre: 'Спорт и аркады', anticheat: 'Stealth Overlay', client: 'PC Client', motif: 'runner' },
+      { id: 'overwatch-2', name: 'Overwatch 2', count: 5, usd: 1.79, featured: true, genre: 'Шутеры', anticheat: 'Defense Matrix', client: 'Battle.net / Steam', motif: 'visor' },
+      { id: 'call-of-duty', name: 'Call Of Duty', count: 3, usd: 3.99, featured: true, genre: 'Шутеры', anticheat: 'Ricochet', client: 'Battle.net / Steam', motif: 'nvg' },
+      { id: 'rocket-league', name: 'Rocket League', count: 7, usd: 4.99, featured: true, genre: 'Спорт и аркады', anticheat: 'Safe Memory Read', client: 'Epic Games / Steam', motif: 'rocket' },
+      { id: 'chess', name: 'Chess', count: 1, usd: 1.99, featured: true, genre: 'Спорт и аркады', anticheat: 'Humanized Timing', client: 'Web / Desktop', motif: 'knight' },
+
+      { id: 'arc-raiders', name: 'ARC Raiders', count: 8, usd: 3.99, genre: 'Шутеры', anticheat: 'EAC Bypass', client: 'Steam / Epic', motif: 'mech' },
+      { id: 'arena-breakout', name: 'Arena Breakout: Infinite', count: 4, usd: 3.99, genre: 'Выживание и BR', anticheat: 'ACE Anti-Cheat', client: 'Official Launcher', motif: 'nvg' },
+      { id: 'wardogs', name: 'Wardogs', count: 6, usd: 2.35, genre: 'Шутеры', anticheat: 'Kernel Stealth', client: 'Steam', motif: 'crosshair' },
+      { id: 'pubg', name: 'PUBG: Battlegrounds', count: 5, usd: 2.99, genre: 'Выживание и BR', anticheat: 'BattlEye / Zakynthos', client: 'Steam', motif: 'helmet' },
+      { id: 'marvel-rivals', name: 'Marvel Rivals', count: 4, usd: 4.99, genre: 'Шутеры', anticheat: 'NetEase Shield', client: 'Steam / Epic', motif: 'shield' },
+      { id: 'osu', name: 'Osu!', count: 1, usd: 3.99, genre: 'Спорт и аркады', anticheat: 'Humanized Input', client: 'Osu! Client', motif: 'rhythm' },
+      { id: 'valorant', name: 'Valorant', count: 5, usd: 4.95, genre: 'Шутеры', anticheat: 'Riot Vanguard', client: 'Riot Client', motif: 'visor' },
+      { id: 'roblox', name: 'Roblox', count: 1, usd: 3.99, genre: 'Песочницы и прочие', anticheat: 'Byfron / Hyperion', client: 'Roblox Player', motif: 'cube' },
+      { id: 'rainbow-six', name: "Tom Clancy's Rainbow Six: Siege", count: 3, usd: 3.99, genre: 'Шутеры', anticheat: 'BattlEye', client: 'Ubisoft / Steam', motif: 'crosshair' },
+      { id: 'blood-strike', name: 'Blood Strike', count: 1, usd: 7.99, genre: 'Выживание и BR', anticheat: 'NetEase AC', client: 'PC Client', motif: 'crosshair' },
+      { id: 'rust', name: 'Rust', count: 5, usd: 4.99, genre: 'Выживание и BR', anticheat: 'Easy Anti-Cheat', client: 'Steam', motif: 'rad' },
+      { id: 'tarkov', name: 'Escape from Tarkov', count: 5, usd: 2.99, genre: 'Выживание и BR', anticheat: 'BattlEye', client: 'BSG Launcher', motif: 'nvg' },
+      { id: 'among-us', name: 'Among Us', count: 1, usd: 3.99, genre: 'Спорт и аркады', anticheat: 'Safe Internal', client: 'Steam / Epic', motif: 'crewmate' },
+      { id: 'tf2', name: 'Team Fortress 2', count: 1, usd: 3.99, genre: 'Шутеры', anticheat: 'VAC Bypass', client: 'Steam', motif: 'crosshair' },
+      { id: 'delta-force', name: 'Delta Force', count: 2, usd: 3.99, genre: 'Шутеры', anticheat: 'ACE Anti-Cheat', client: 'Steam / Launcher', motif: 'nvg' },
+      { id: 'star-wars-bf2', name: 'Star Wars: Battlefront II', count: 1, usd: 3.99, genre: 'Шутеры', anticheat: 'FairFight', client: 'EA App / Steam', motif: 'saber' },
+      { id: 'the-finals', name: 'The Finals', count: 2, usd: 4.99, genre: 'Шутеры', anticheat: 'Easy Anti-Cheat', client: 'Steam', motif: 'crown' },
+      { id: 'dbd', name: 'Dead by Daylight', count: 2, usd: 6.25, genre: 'Выживание и BR', anticheat: 'Easy Anti-Cheat', client: 'Steam / Epic', motif: 'skull' },
+      { id: 'squad', name: 'Squad', count: 2, usd: 2.99, genre: 'Шутеры', anticheat: 'Easy Anti-Cheat', client: 'Steam', motif: 'helmet' },
+      { id: 'brawlhalla', name: 'Brawlhalla', count: 2, usd: 8.99, genre: 'Спорт и аркады', anticheat: 'Easy Anti-Cheat', client: 'Steam', motif: 'shield' },
+      { id: 'bodycam', name: 'Bodycam', count: 1, usd: 3.99, genre: 'Шутеры', anticheat: 'Kernel Stealth', client: 'Steam', motif: 'camera' },
+      { id: 'project-zomboid', name: 'Project Zomboid', count: 1, usd: 3.99, genre: 'Выживание и BR', anticheat: 'Safe Memory', client: 'Steam', motif: 'skull' },
+      { id: 'meccha-chameleon', name: 'Meccha Chameleon', count: 2, usd: 3.99, genre: 'Спорт и аркады', anticheat: 'External Overlay', client: 'Steam', motif: 'mech' },
+      { id: 'geoguessr', name: 'GeoGuessr', count: 1, usd: 3.99, genre: 'Песочницы и прочие', anticheat: 'Browser Extension', client: 'Chrome / Edge', motif: 'globe' },
+      { id: 'apex-legends', name: 'Apex Legends', count: 3, usd: 2.99, genre: 'Выживание и BR', anticheat: 'Easy Anti-Cheat', client: 'Steam / EA App', motif: 'visor' },
+      { id: 'fragpunk', name: 'FragPunk', count: 2, usd: 4.99, genre: 'Шутеры', anticheat: 'NetEase Shield', client: 'Steam', motif: 'crosshair' },
+      { id: 'minecraft', name: 'Minecraft', count: 1, usd: 3.99, genre: 'Песочницы и прочие', anticheat: 'Ghost Client', client: 'Java / Bedrock', motif: 'cube' },
+      { id: 'stalkercraft', name: 'StalkerCraft', count: 1, usd: 3.99, genre: 'Выживание и BR', anticheat: 'Custom Bypass', client: 'EXBO / Steam', motif: 'rad' },
+      { id: 'gta-5', name: 'GTA 5', count: 1, usd: 4.19, genre: 'Песочницы и прочие', anticheat: 'BattlEye Bypass', client: 'Steam / Epic / R*', motif: 'star' },
+      { id: 'battlefield', name: 'Battlefield', count: 3, usd: 3.99, genre: 'Шутеры', anticheat: 'EA Anticheat', client: 'EA App / Steam', motif: 'helmet' },
+      { id: 'l4d2', name: 'Left 4 Dead 2', count: 1, usd: 3.99, genre: 'Выживание и BR', anticheat: 'VAC Bypass', client: 'Steam', motif: 'skull' },
+      { id: 'ready-or-not', name: 'Ready or Not', count: 1, usd: 3.99, genre: 'Шутеры', anticheat: 'Safe Internal', client: 'Steam', motif: 'nvg' },
+      { id: 'nba-2k27', name: 'NBA 2K27', count: 1, usd: 29.99, genre: 'Спорт и аркады', anticheat: 'Auto-Green Timing', client: 'Steam', motif: 'basketball' },
+      { id: 'palworld', name: 'Palworld', count: 1, usd: 3.99, genre: 'Песочницы и прочие', anticheat: 'Safe Memory', client: 'Steam', motif: 'globe' },
+      { id: 'dayz', name: 'DayZ', count: 0, usd: 0, genre: 'Выживание и BR', anticheat: 'BattlEye', client: 'Steam', motif: 'skull' },
+      { id: 'rdr2', name: 'Red Dead Redemption 2', count: 2, usd: 9.99, genre: 'Песочницы и прочие', anticheat: 'Rockstar Bypass', client: 'Steam / R*', motif: 'star' },
+      { id: 'nba-2k26', name: 'NBA 2K26', count: 1, usd: 24.99, genre: 'Спорт и аркады', anticheat: 'Auto-Green Timing', client: 'Steam', motif: 'basketball' }
+    ];
+
+    const GAMES = RAW_GAMES.map((g, idx) => ({
+      ...g,
+      popularityRank: idx + 1,
+      minPrice: g.usd > 0 ? Math.round(g.usd * 135) : 0
+    }));
+
+    function buildPrices(base) {
+      return {
+        '1 день': base,
+        '3 дня': Math.round((base * 2.15) / 5) * 5,
+        '7 дней': Math.round((base * 3.7) / 10) * 10,
+        '30 дней': Math.round((base * 7.4) / 10) * 10,
+        'Lifetime': Math.round((base * 18.5) / 10) * 10
+      };
+    }
+
+    const FORTNITE_CUSTOM = [
+      { name: 'MG Monarch', status: 'Undetected', rating: 5.0, sales: 1459, mult: 1.0, desc: 'Флагманское решение для Fortnite с плавным легит-аимботом, Vischeck, детальным ESP и умным фильтром лута.' },
+      { name: 'MG Unnamed Internal', status: 'Undetected', rating: 4.9, sales: 238, mult: 1.35, desc: 'Мощный Internal-пакет для рейтинговой игры: векторный Aimbot, pSilent, Triggerbot и стабильный FPS.' },
+      { name: 'MG HewHook', status: 'Undetected', rating: 4.9, sales: 62, mult: 1.85, desc: 'Приватная сборка с ограниченными слотами, встроенным HWID-спуфером и максимальной защитой против EAC.' },
+      { name: 'MG Ancient', status: 'On update', rating: 4.8, sales: 40, mult: 1.0, desc: 'Лёгкий внешний External-оверлей для спокойной игры на основном аккаунте с 2D-радаром и Stream Proof.' }
+    ];
+
+    const MG_SUFFIXES = ['External', 'Internal', 'Phantom', 'Apex', 'Kernel', 'Legit', 'Pro', 'Radar'];
+
+    const PRODUCTS = [];
+    GAMES.forEach((game, gIdx) => {
+      if (game.count === 0) return;
+
+      if (game.id === 'fortnite') {
+        FORTNITE_CUSTOM.forEach((fc, idx) => {
+          const base = idx === 0 || idx === 3 ? game.minPrice : Math.round(game.minPrice * fc.mult);
+          PRODUCTS.push({
+            id: `${game.id}-${idx}`,
+            kind: 'game',
+            gameId: game.id,
+            name: fc.name,
+            status: fc.status,
+            rating: fc.rating,
+            sales: fc.sales,
+            shortDesc: fc.desc,
+            prices: buildPrices(base),
+            features: {
+              'Aimbot': ['Легит-аимбот с проверкой видимости (Vischeck)', 'Предикт движения и сглаживание', 'Динамический FOV и выбор кости'],
+              'ESP': ['2D/Corner боксы, скелеты, HP и щиты', 'Отображение оружия и дистанции'],
+              'Misc': ['Умный фильтр лута и 2D-радар', 'Полный Stream Proof (OBS / Discord)']
+            }
+          });
+        });
+      } else {
+        for (let i = 0; i < game.count; i++) {
+          const suffix = MG_SUFFIXES[i % MG_SUFFIXES.length];
+          const shortGame = game.name.split(':')[0].replace("Tom Clancy's ", '').split(' ')[0];
+          const name = `MG ${shortGame} ${suffix}`;
+          const base = i === 0 ? game.minPrice : Math.round(game.minPrice * (1 + i * 0.22));
+          const isUpdate = (gIdx + i) % 13 === 11;
+          const rating = Number((4.8 + ((gIdx + i) % 3) * 0.1).toFixed(1));
+          const sales = 65 + ((gIdx * 73 + i * 137) % 1240);
+
+          PRODUCTS.push({
+            id: `${game.id}-${i}`,
+            kind: 'game',
+            gameId: game.id,
+            name,
+            status: isUpdate ? 'On update' : 'Undetected',
+            rating: Math.min(5.0, rating),
+            sales,
+            shortDesc: `Приватное решение ${name} для ${game.name} с обходом ${game.anticheat}, высокой стабильностью FPS и полной скрытностью Stream Proof.`,
+            prices: buildPrices(base),
+            features: {
+              'Основное': [`Оптимизированный обход ${game.anticheat}`, 'Настраиваемые легит-параметры и плавность', 'Облачное сохранение конфигов'],
+              'Визуалы': ['Чистый ESP-оверлей без просадки FPS', 'Отображение ключевых целей и дистанции'],
+              'Защита': ['Индивидуальный шифрованный лоадер', 'Stream Proof (OBS / Discord / ShadowPlay)']
+            }
+          });
+        }
+      }
+    });
+
+    // ================= 8 SPOOFERS & 10 ANTICHEATS =================
+    const ANTICHEATS = ['ALL', 'EAC', 'VANGUARD', 'BATTLEYE', 'ACE', 'RICOCHET', 'EA JAVELIN', 'NETEASE', 'FIVEM', 'VAC'];
+
+    const SPOOFERS = [
+      {
+        id: 'spoofer-saturn-vanguard',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [Vanguard]',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 10,
+        salesLabel: '10 продаж',
+        anticheats: ['VANGUARD'],
+        motif: 'saturn',
+        shortDesc: 'Специализированный HWID-спуфер с обходом TPM 2.0, HVCI и Secure Boot для Riot Vanguard.',
+        prices: buildPrices(2024),
+        features: {
+          'Подмена HWID': ['Обход TPM 2.0, HVCI и Secure Boot', 'Подмена SMBIOS, дисков, GPU и MAC-адреса', 'Поддержка Windows 10 и Windows 11'],
+          'Очистка': ['Глубокий клинер трассировщиков Riot Vanguard', 'Автоматическая очистка реестра и логов'],
+          'Защита': ['Безопасный Kernel-драйвер (Ring 0)', 'Поддержка 24/7 при первичной настройке']
+        }
+      },
+      {
+        id: 'spoofer-saturn-javelin',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [EA Javelin]',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 0,
+        salesLabel: 'Новинка',
+        anticheats: ['EA JAVELIN'],
+        motif: 'saturn',
+        shortDesc: 'Безопасная подмена серийных номеров материнской платы, дисков и MAC-адреса под античит EA Javelin.',
+        prices: buildPrices(1349),
+        features: {
+          'Подмена HWID': ['Полный спуфинг материнской платы и NVMe/SSD', 'Обход аппаратных банов EA App / Steam'],
+          'Очистка': ['Удаление кэша и токенов EA Javelin', 'Сброс сетевых идентификаторов'],
+          'Защита': ['Не требует переустановки Windows', 'Стабильная работа без синих экранов']
+        }
+      },
+      {
+        id: 'spoofer-saturn-befivem',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [BE & FiveM]',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 7,
+        salesLabel: '7 продаж',
+        anticheats: ['BATTLEYE', 'FIVEM'],
+        motif: 'saturn',
+        shortDesc: 'Мгновенное снятие HWID-банов и очистка токенов для BattlEye и серверов FiveM / CFX.',
+        prices: buildPrices(674),
+        features: {
+          'Подмена HWID': ['Мгновенная подмена серийников для BattlEye', 'Полный анбан на серверах FiveM / CFX'],
+          'Очистка': ['Удаление токенов Discord, Xbox и Rockstar', 'Встроенный клинер следов FiveM'],
+          'Защита': ['Запуск в один клик за 30 секунд', 'Совместим с любыми материнскими платами']
+        }
+      },
+      {
+        id: 'spoofer-reported-lol',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG reported.lol',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 69,
+        salesLabel: '69 продаж',
+        anticheats: ['EAC', 'BATTLEYE', 'VANGUARD', 'RICOCHET', 'VAC'],
+        motif: 'shield',
+        shortDesc: 'Премиальный универсальный перманентный HWID-спуфер с поддержкой ключевых античитов и автоматической очисткой следов.',
+        prices: buildPrices(3954),
+        features: {
+          'Универсальность': ['Поддержка EAC, BattlEye, Vanguard, Ricochet, VAC', 'Перманентная и временная подмена на выбор'],
+          'Очистка': ['Автоматический мульти-клинер для всех игр', 'Обновление серийников BIOS без прошивки'],
+          'Защита': ['Приватные драйверы с регулярным обновлением', 'Приоритетная поддержка 24/7']
+        }
+      },
+      {
+        id: 'spoofer-saturn-ace',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [ACE]',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 3,
+        salesLabel: '3 продажи',
+        anticheats: ['ACE'],
+        motif: 'saturn',
+        shortDesc: 'Специализированный обход аппаратных блокировок Anti-Cheat Expert (Arena Breakout: Infinite, Delta Force).',
+        prices: buildPrices(1079),
+        features: {
+          'Подмена HWID': ['Точечный обход Anti-Cheat Expert (ACE)', 'Подмена дисков, RAM, CPU и сетевой карты'],
+          'Очистка': ['Полное удаление логов лаунчера и ACE', 'Сброс аппаратных идентификаторов'],
+          'Защита': ['Низкий риск повторной блокировки', 'Быстрая выдача через @mgsoft_support']
+        }
+      },
+      {
+        id: 'spoofer-titanx',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG TitanX',
+        status: 'On update',
+        rating: 4.8,
+        sales: 156,
+        salesLabel: '156 продаж',
+        anticheats: ['EAC', 'BATTLEYE', 'NETEASE', 'VAC'],
+        motif: 'chip',
+        shortDesc: 'Популярный временный спуфер с глубоким клинером реестра и трассировщиков античита.',
+        prices: buildPrices(404),
+        features: {
+          'Подмена HWID': ['Временная подмена до перезагрузки ПК', 'Поддержка EAC, BattlEye, NetEase, VAC'],
+          'Очистка': ['Глубокий клинер реестра и временных файлов', 'Сброс MAC и ARP-таблиц'],
+          'Защита': ['Безопасно для системных файлов Windows', 'Подписка замораживается на время обновления']
+        }
+      },
+      {
+        id: 'spoofer-bullet',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Bullet',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 32,
+        salesLabel: '32 продажи',
+        anticheats: ['EAC', 'BATTLEYE', 'RICOCHET', 'FIVEM'],
+        motif: 'crosshair',
+        shortDesc: 'Лёгкий и быстрый HWID-спуфер в один клик с рейтингом 5.0 и стабильной работой на Windows 10/11.',
+        prices: buildPrices(459),
+        features: {
+          'Подмена HWID': ['Запуск в один клик без сложных настроек', 'Стабильный обход EAC, BattlEye, Ricochet, FiveM'],
+          'Очистка': ['Быстрая очистка трассировщиков за 10 сек', 'Автоматический бэкап исходных данных'],
+          'Защита': ['Рейтинг 5.0 по отзывам покупателей', 'Полная совместимость с Win 10/11']
+        }
+      },
+      {
+        id: 'spoofer-saturn-eac',
+        kind: 'spoofer',
+        categoryLabel: 'HWID Spoofer',
+        name: 'MG Saturn [EAC]',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 71,
+        salesLabel: '71 продажа',
+        anticheats: ['EAC'],
+        motif: 'saturn',
+        shortDesc: 'Проверенный спуфер для Easy Anti-Cheat (Fortnite, Rust, Apex Legends, ARC Raiders) без переустановки Windows.',
+        prices: buildPrices(1349),
+        features: {
+          'Подмена HWID': ['Полный обход Easy Anti-Cheat (EAC)', 'Работает в Fortnite, Rust, Apex, ARC Raiders'],
+          'Очистка': ['Удаление следов Epic Games и Steam', 'Не требует переустановки Windows'],
+          'Защита': ['Проверенная стабильность на Win 10/11', 'Мгновенная выдача заказа 24/7']
+        }
+      }
+    ];
+
+    // ================= 5 DMA PRODUCTS =================
+    const DMA_PRODUCTS = [
+      {
+        id: 'dma-75t-card',
+        kind: 'dma',
+        dmaCategory: 'Платы',
+        categoryLabel: 'DMA Плата',
+        name: 'MG DMA 75T Card',
+        status: 'Undetected',
+        rating: 4.9,
+        sales: 61,
+        salesLabel: '61 продажа',
+        motif: 'chip',
+        shortDesc: 'Высокоскоростная DMA-плата на базе Xilinx Artix-7 75T с интерфейсом USB-C 3.2 Gen2 и встроенным выключателем.',
+        prices: { '1 шт.': 21600, 'Плата + 1:1 Прошивка': 34500 },
+        features: {
+          'Железо': ['Чип Xilinx Artix-7 XC7A75T', 'Высокая скорость чтения памяти по USB-C'],
+          'Комплектация': ['Плата 75T, кабель USB-C, радиатор охлаждения', 'Предварительная проверка на стенде'],
+          'Доставка': ['Быстрая доставка по РФ (СДЭК)', 'Помощь с установкой в ПК']
+        }
+      },
+      {
+        id: 'dma-custom-fw',
+        kind: 'dma',
+        dmaCategory: 'Прошивки',
+        categoryLabel: 'DMA Прошивка',
+        name: 'MG Custom Firmware 1:1',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 94,
+        salesLabel: '94 продажи',
+        motif: 'saturn',
+        shortDesc: 'Индивидуальная 1:1 приватная прошивка под FPGA 35T/75T с уникальным PCIe-профилем и обходом EAC, BattlEye и Vanguard.',
+        prices: { 'Лицензия 1:1': 14850, '1:1 + Vanguard': 21900 },
+        features: {
+          'Прошивка': ['Уникальная 1:1 компиляция под вашу карту', 'Полная эмуляция реального PCIe-устройства'],
+          'Совместимость': ['Поддержка карт 35T / 75T', 'Обход EAC, BattlEye, ACE и Vanguard'],
+          'Сервис': ['Удалённая прошивка через специалиста', 'Гарантия замены при детекте']
+        }
+      },
+      {
+        id: 'dma-kmbox-net',
+        kind: 'dma',
+        dmaCategory: 'Аксессуары',
+        categoryLabel: 'KMBox',
+        name: 'MG KMBox Net',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 112,
+        salesLabel: '112 продаж',
+        motif: 'fuser',
+        shortDesc: 'Аппаратный контроллер мыши нового поколения с подключением по локальной сети для легитного DMA-аимбота.',
+        prices: { '1 шт.': 5400 },
+        features: {
+          'Управление': ['Подключение по Ethernet (минимальный пинг)', 'Аппаратная имитация движений мыши'],
+          'Совместимость': ['Работает со всеми популярными DMA-софтами', 'Поддержка мышек до 8000 Hz'],
+          'Безопасность': ['Не использует COM-порты', 'Полная скрытность от античитов']
+        }
+      },
+      {
+        id: 'dma-fuser-4k',
+        kind: 'dma',
+        dmaCategory: 'Аксессуары',
+        categoryLabel: 'DMA Фьюзер',
+        name: 'MG Fuser 4K 144Hz',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 48,
+        salesLabel: '48 продаж',
+        motif: 'fuser',
+        shortDesc: 'HDMI/DP видео-фьюзер для наложения ESP со второго ПК прямо на основной монитор без задержки (до 4K 144Hz / 2K 240Hz).',
+        prices: { '1 шт.': 17550 },
+        features: {
+          'Видео': ['Поддержка 4K @ 144Hz и 2K @ 240Hz', 'Нулевая задержка ввода (0 ms)'],
+          'Безопасность': ['Полный аппаратный Stream Proof', 'Чистый захват экрана на основном ПК'],
+          'Управление': ['Кнопки регулировки прозрачности на корпусе', 'Алюминиевый корпус с охлаждением']
+        }
+      },
+      {
+        id: 'dma-starter-bundle',
+        kind: 'dma',
+        dmaCategory: 'Платы',
+        categoryLabel: 'DMA Комплект',
+        name: 'MG DMA Starter Bundle',
+        status: 'Undetected',
+        rating: 5.0,
+        sales: 29,
+        salesLabel: '29 продаж',
+        motif: 'bundle',
+        shortDesc: 'Готовый комплект «под ключ»: DMA 75T Card, Fuser 4K 144Hz, KMBox Net и индивидуальная 1:1 прошивка с удалённой настройкой.',
+        prices: { 'Полный комплект': 49950 },
+        features: {
+          'В комплекте': ['MG DMA 75T Card + MG Fuser 4K 144Hz', 'MG KMBox Net + MG Custom Firmware 1:1'],
+          'Выгода': ['Экономия 9 450 ₽ по сравнению с покупкой отдельно', 'Все необходимые кабели в комплекте'],
+          'Поддержка': ['Полная удалённая настройка «под ключ»', 'VIP-поддержка в Telegram @mgsoft_support']
+        }
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'Безопасно ли использовать приватный софт MGSOFT на основном аккаунте?',
+        a: 'Приватные сборки имеют ограниченное число слотов, индивидуальное шифрование лоадера и оперативно обновляются после каждого патча. Проверяйте статус Undetected перед запуском и используйте плавные легит-настройки.'
+      },
+      {
+        q: 'Как происходит оплата в рублях и получение товара?',
+        a: 'После нажатия кнопки «Оплатить» в корзине открывается окно с вашим номером заказа #MG-XXXXX и переходом в чат Telegram к администратору @mgsoft_support. Администратор отправит реквизиты (СБП 0%, карта РФ или ЮMoney) и сразу после перевода выдаст ключ и инструкцию.'
+      },
+      {
+        q: 'Снижается ли FPS и видно ли меню на записи OBS / Discord?',
+        a: 'Все продукты в каталоге MGSOFT оптимизированы под современные ПК и сохраняют стабильный FPS. Технология Stream Proof полностью скрывает оверлей на трансляциях и записях.'
+      },
+      {
+        q: 'Что будет при обновлении игры или если софт не запустится?',
+        a: 'После патча статус продукта временно меняется на On update, а время вашей подписки замораживается. Если возникнут трудности, администратор @mgsoft_support поможет с настройкой или бесплатно заменит ключ.'
+      }
+    ];
+
+    const LIVE_PURCHASES = [
+      { city: 'Москвы', product: 'MG Monarch (Fortnite)', time: '2 мин. назад' },
+      { city: 'Санкт-Петербурга', product: 'MG Saturn [EAC] (Spoofer)', time: '3 мин. назад' },
+      { city: 'Казани', product: 'MG reported.lol (Spoofer)', time: '5 мин. назад' },
+      { city: 'Екатеринбурга', product: 'MG Custom Firmware 1:1 (DMA)', time: '7 мин. назад' },
+      { city: 'Новосибирска', product: 'MG Bullet (Spoofer)', time: '10 мин. назад' },
+      { city: 'Краснодара', product: 'MG Chess External (Chess)', time: '12 мин. назад' }
+    ];
+
+    function getAllProducts() {
+      return [...PRODUCTS, ...SPOOFERS, ...DMA_PRODUCTS];
+    }
+
+    // ================= 2. MONOCHROME SVG ARTWORK RENDERER =================
+    function getMotifSvg(motif) {
+      switch (motif) {
+        case 'saturn':
+          return `
+            <circle cx="200" cy="90" r="32" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2"/>
+            <ellipse cx="200" cy="90" rx="74" ry="20" transform="rotate(-16 200 90)" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+            <ellipse cx="200" cy="90" rx="58" ry="14" transform="rotate(-16 200 90)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+            <circle cx="258" cy="70" r="3.5" fill="#FFFFFF"/>`;
+        case 'chip':
+          return `
+            <rect x="166" y="56" width="68" height="68" rx="10" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="182" y="72" width="36" height="36" rx="5" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M180 42V56M200 42V56M220 42V56M180 124V138M200 124V138M220 124V138M152 74H166M152 90H166M152 106H166M234 74H248M234 90H248M234 106H248" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>`;
+        case 'fuser':
+          return `
+            <rect x="136" y="64" width="128" height="52" rx="10" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="154" y1="90" x2="188" y2="90" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="212" cy="90" r="7" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="236" cy="90" r="7" fill="#FFFFFF"/>
+            <path d="M98 90H136M264 90H302" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+        case 'bundle':
+          return `
+            <rect x="148" y="50" width="104" height="80" rx="12" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M174 78L200 64L226 78V102L200 116L174 102V78Z" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="200" cy="90" r="4" fill="#FFFFFF"/>`;
+        case 'crown':
+          return `
+            <circle cx="200" cy="90" r="54" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="5 5"/>
+            <path d="M170 108L165 76L185 90L200 66L215 90L235 76L230 108H170Z" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="172" y1="116" x2="228" y2="116" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="200" cy="58" r="2.5" fill="#FFFFFF"/>`;
+        case 'runner':
+          return `
+            <line x1="35" y1="68" x2="128" y2="68" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
+            <line x1="55" y1="90" x2="138" y2="90" stroke="rgba(255,255,255,0.34)" stroke-width="1.6"/>
+            <line x1="30" y1="112" x2="118" y2="112" stroke="rgba(255,255,255,0.18)" stroke-width="1.3"/>
+            <path d="M200 44L240 67V113L200 136L160 113V67L200 44Z" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M188 86L205 78L216 96L200 112" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+        case 'visor':
+          return `
+            <circle cx="200" cy="90" r="60" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M150 54A60 60 0 0 1 250 54" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M148 76L168 62H232L252 76L238 114L200 132L162 114L148 76Z" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M168 84H232L222 97H178L168 84Z" fill="#FFFFFF"/>`;
+        case 'nvg':
+          return `
+            <path d="M162 98C162 68 176 52 200 52C224 52 238 68 238 98V114H224V100H176V114H162V98Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="187" cy="86" r="9" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="213" cy="86" r="9" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="187" cy="86" r="2.5" fill="#FFFFFF"/>
+            <circle cx="213" cy="86" r="2.5" fill="#FFFFFF"/>
+            <path d="M200 28V44M200 126V142M126 86H150M250 86H274" stroke="rgba(255,255,255,0.35)" stroke-width="1.4"/>`;
+        case 'rocket':
+          return `
+            <line x1="35" y1="132" x2="365" y2="132" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+            <path d="M45 108L130 108M65 116L135 116" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M138 118L150 94L188 86L224 98L238 118H138Z" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="160" cy="120" r="10" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="216" cy="120" r="10" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="282" cy="76" r="25" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2"/>
+            <polygon points="282,63 293,71 289,84 275,84 271,71" stroke="#FFFFFF" stroke-width="1.4" fill="rgba(255,255,255,0.18)"/>`;
+        case 'knight':
+          return `
+            <path d="M174 130H226V118H174V130Z" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M180 118L188 92L174 86L178 66L198 50L212 58L222 80L214 118H180Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="194" cy="68" r="2.2" fill="#FFFFFF"/>
+            <path d="M126 112L156 82M156 82H142M156 82V96" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"/>`;
+        case 'basketball':
+          return `
+            <circle cx="200" cy="90" r="46" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2.2"/>
+            <line x1="154" y1="90" x2="246" y2="90" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="200" y1="44" x2="200" y2="136" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M168 58C184 74 184 106 168 122" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M232 58C216 74 216 106 232 122" stroke="#FFFFFF" stroke-width="1.5"/>`;
+        case 'globe':
+          return `
+            <circle cx="200" cy="90" r="46" fill="rgba(255,255,255,0.05)" stroke="#FFFFFF" stroke-width="2"/>
+            <ellipse cx="200" cy="90" rx="22" ry="46" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+            <line x1="154" y1="90" x2="246" y2="90" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+            <path d="M200 50C210 50 218 58 218 68C218 81 200 98 200 98C200 98 182 81 182 68C182 58 190 50 200 50Z" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="68" r="4" fill="#FFFFFF"/>`;
+        case 'cube':
+          return `
+            <path d="M200 42L244 67V117L200 142L156 117V67L200 42Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M200 42V92M200 92L244 67M200 92L156 67" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
+            <rect x="192" y="84" width="16" height="16" stroke="#FFFFFF" stroke-width="1.4" fill="#090909"/>`;
+        case 'skull':
+          return `
+            <path d="M170 86C170 64 182 50 200 50C218 50 230 64 230 86C230 98 224 106 218 110V124H182V110C176 106 170 98 170 86Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="188" cy="86" r="7" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="212" cy="86" r="7" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="194" y1="112" x2="194" y2="124" stroke="#FFFFFF" stroke-width="1.6"/>
+            <line x1="206" y1="112" x2="206" y2="124" stroke="#FFFFFF" stroke-width="1.6"/>`;
+        case 'mech':
+          return `
+            <polygon points="200,44 238,66 230,118 200,136 170,118 162,66" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="176" y1="84" x2="224" y2="84" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M140 72L162 82M260 72L238 82M145 108L168 102M255 108L232 102" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>`;
+        case 'saber':
+          return `
+            <line x1="138" y1="138" x2="256" y2="42" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="138" y1="138" x2="256" y2="42" stroke="rgba(255,255,255,0.28)" stroke-width="12" stroke-linecap="round"/>
+            <line x1="126" y1="148" x2="148" y2="130" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="200" cy="90" r="52" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 4"/>`;
+        case 'star':
+          return `
+            <polygon points="200,44 213,74 246,76 221,98 228,130 200,113 172,130 179,98 154,76 187,74" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="200" cy="90" r="56" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>`;
+        case 'rhythm':
+          return `
+            <circle cx="176" cy="94" r="32" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="176" cy="94" r="46" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="6 4"/>
+            <circle cx="236" cy="78" r="22" fill="rgba(255,255,255,0.05)" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="171" y="99" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="bold">1</text>
+            <text x="232" y="83" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="bold">2</text>`;
+        case 'crewmate':
+          return `
+            <path d="M174 80C174 62 184 52 200 52C216 52 226 62 226 80V128H210V114H190V128H174V80Z" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="190" y="68" width="32" height="18" rx="9" fill="#FFFFFF"/>
+            <rect x="162" y="76" width="12" height="34" rx="5" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="1.8"/>`;
+        case 'shield':
+          return `
+            <path d="M200 44L238 60V92C238 114 221 128 200 138C179 128 162 114 162 92V60L200 44Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="200" y1="60" x2="200" y2="122" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="176" y1="86" x2="224" y2="86" stroke="#FFFFFF" stroke-width="2"/>`;
+        case 'camera':
+          return `
+            <rect x="148" y="58" width="104" height="68" rx="10" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="92" r="20" fill="#090909" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="92" r="8" fill="#FFFFFF"/>
+            <circle cx="236" cy="72" r="3.5" fill="#FFFFFF"/>
+            <text x="156" y="74" fill="rgba(255,255,255,0.6)" font-family="monospace" font-size="9">REC</text>`;
+        case 'rad':
+          return `
+            <circle cx="200" cy="90" r="44" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+            <circle cx="200" cy="90" r="9" fill="#FFFFFF"/>
+            <path d="M200 90L180 56A40 40 0 0 1 220 56Z" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M200 90L236 96A40 40 0 0 1 218 126Z" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M200 90L164 96A40 40 0 0 0 182 126Z" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.5"/>`;
+        case 'helmet':
+          return `
+            <path d="M164 96C164 68 178 52 200 52C222 52 236 68 236 96V124H164V96Z" fill="rgba(255,255,255,0.07)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="174" y="84" width="52" height="14" rx="2" fill="#FFFFFF"/>
+            <line x1="154" y1="92" x2="246" y2="92" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>`;
+        default:
+          return `
+            <circle cx="200" cy="90" r="44" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="200" cy="90" r="22" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="200" y1="32" x2="200" y2="62" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="200" y1="118" x2="200" y2="148" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="142" y1="90" x2="172" y2="90" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="228" y1="90" x2="258" y2="90" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="90" r="3" fill="#FFFFFF"/>`;
+      }
+    }
+
+    let svgCounter = 0;
+    function getSpecialArtwork(motif, uniqueKey) {
+      const pid = `pat-${uniqueKey}-${++svgCounter}`;
+      return `
+        <svg viewBox="0 0 400 180" class="card-art w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="${pid}" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="rad-${pid}" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.10)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="180" fill="#090909"/>
+          <rect width="400" height="180" fill="url(#${pid})"/>
+          <rect width="400" height="180" fill="url(#rad-${pid})"/>
+          <path d="M18 30V18H30M382 30V18H370M18 150V162H30M382 150V162H370" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
+          ${getMotifSvg(motif)}
+        </svg>`;
+    }
+
+    function getGameArtwork(gameId) {
+      const game = GAMES.find(g => g.id === gameId) || GAMES[0];
+      return getSpecialArtwork(game.motif, game.id);
+    }
+
+    // ================= 3. APPLICATION STATE & HELPERS =================
+    const state = {
+      view: 'home',              // 'home' | 'catalog' | 'category'
+      homeTab: 'games',          // 'games' | 'spoofers' | 'dma'
+      activeAnticheat: 'ALL',
+      dmaFilter: 'Все',
+      activeGameId: 'fortnite',
+      genreFilter: 'Все',
+      catalogSort: 'popular',    // 'popular' | 'price-asc' | 'price-desc' | 'alpha'
+      catalogInlineQuery: '',
+      statusFilter: 'Все',
+      cart: [],
+      promoApplied: false,
+      promoCode: '',
+      paymentMethod: 'sbp',      // 'sbp' | 'card' | 'yoomoney'
+      contact: '',
+      lastOrderNumber: '',
+      lastOrderItems: [],
+      lastOrderTotal: 0,
+      lastPaymentLabel: '',
+      orderConfirmInput: ''
+    };
+
+    let activeModalProduct = null;
+    let activeModalPlan = '';
+    let activeModalTab = 'features';
+    let systemToastTimer = null;
+    let purchaseToastTimer = null;
+    let purchaseIdx = 0;
+
+    function formatRub(amount) {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(amount)) + ' ₽';
+    }
+
+    function pluralProducts(n) {
+      if (n === 0) return 'Скоро';
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${n} продукт`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} продукта`;
+      return `${n} продуктов`;
+    }
+
+    function generateOrderNumber() {
+      const num = Math.floor(10000 + Math.random() * 90000);
+      return `#MG-${num}`;
+    }
+
+    function paymentMethodLabel(method) {
+      if (method === 'sbp') return 'СБП (0%)';
+      if (method === 'card') return 'Карта РФ';
+      return 'ЮMoney';
+    }
+
+    function copyText(text, message = 'Скопировано!') {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showSystemToast(message);
+        } catch (e) {
+          showSystemToast('Не удалось скопировать');
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showSystemToast(message);
+        }).catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function showSystemToast(msg) {
+      const toast = document.getElementById('systemToast');
+      const text = document.getElementById('systemToastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(systemToastTimer);
+      systemToastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 2600);
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobileMenu');
+      if (!menu) return;
+      if (typeof force === 'boolean') {
+        menu.classList.toggle('hidden', !force);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function syncBodyScroll() {
+      const pModal = document.getElementById('productModal');
+      const cOverlay = document.getElementById('cartOverlay');
+      const tgModal = document.getElementById('telegramPayModal');
+      const anyOpen =
+        (pModal && pModal.classList.contains('is-open')) ||
+        (cOverlay && cOverlay.classList.contains('is-open')) ||
+        (tgModal && tgModal.classList.contains('is-open'));
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    // ================= 4. NAVIGATION & ROUTING =================
+    function navigate(view, opts = {}) {
+      state.view = view;
+      if (opts.gameId) state.activeGameId = opts.gameId;
+      if (opts.homeTab) state.homeTab = opts.homeTab;
+      state.statusFilter = 'Все';
+      closeSearchDropdown();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openHomeTab(tab) {
+      state.homeTab = tab;
+      if (state.view !== 'home') {
+        state.view = 'home';
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        renderApp();
+        const switcher = document.getElementById('mainSwitcher');
+        if (switcher) switcher.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function openCategory(gameId) {
+      navigate('category', { gameId });
+    }
+
+    function scrollToHomeSection(sectionId) {
+      if (state.view !== 'home') {
+        state.view = 'home';
+        renderApp();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function updateNavHighlight() {
+ 
